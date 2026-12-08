@@ -2,7 +2,7 @@
 
 Người thực hiện: **Nguyễn Nhât Minh — 2A202603745**. Các số liệu trong báo cáo được đo trên cấu hình bên dưới.
 
-Máy: Windows 11, Intel Core i5-1235U (10 core / 12 logical processor), RAM 8 GB danh nghĩa (7,63 GiB usable), Intel UHD Graphics. Chạy **CPU**, GPU layers 0; cắm sạc. Engine: llama.cpp **b12977**, 1.1.1-dev, commit **1579b0254**, Clang 22.1.8 Windows x86_64, backend Alder Lake. Ngày đo: **08/12/2026**, Asia/Saigon.
+Máy: Windows 11, Intel Core i5-1235U, RAM 8 GB danh nghĩa (7,63 GiB usable), Intel UHD Graphics. Ngày đo: **08/12/2026**.
 
 Model: Qwen3-1.7B Q4_K_M và Q8_0, nhỏ hơn Qwen3-8B của đề vì RAM 8 GB. Các thí nghiệm/model chạy tuần tự. Bench và server chính dùng 10 luồng; base BF16 tạo với 4 luồng.
 
