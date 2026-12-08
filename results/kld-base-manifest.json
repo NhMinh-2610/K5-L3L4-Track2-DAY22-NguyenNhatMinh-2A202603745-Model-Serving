@@ -1,0 +1,68 @@
+{
+  "created": "2026-12-08T16:45:38.589532+07:00",
+  "model": "Qwen3-1.7B",
+  "base_model": "Qwen3-1.7B-BF16.gguf",
+  "source": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-BF16.gguf",
+  "bf16_sha256": "3412cc86f04dd7b49cb5fe05249690a95d643ee0f1f980cd5e777a8f40eb37f9",
+  "bf16_bytes": 3447349568,
+  "text": "data/logix/kld_text.txt",
+  "text_sha256": "b4b5459782a9a14223dc70978b1f5c497699e82a4b1ea97fc0e25b0d8a0ab08c",
+  "engine": "llama.cpp b12977 / 1579b0254 / Windows x64 CPU",
+  "ctx": 512,
+  "chunks": 8,
+  "threads": 4,
+  "bf16_deleted": true,
+  "status": "validated",
+  "generate": {
+    "exit_code": 0,
+    "wall_s": 276.7,
+    "log": "results/logs/base-generate.log",
+    "argv": [
+      "llama-perplexity.exe",
+      "-m",
+      "models/Qwen3-1.7B-BF16.gguf",
+      "-f",
+      "data/logix/kld_text.txt",
+      "-c",
+      "512",
+      "--chunks",
+      "8",
+      "-t",
+      "4",
+      "-tb",
+      "4",
+      "--kl-divergence-base",
+      "models/Qwen3-1.7B-base.kld"
+    ]
+  },
+  "base_bytes": 619931604,
+  "base_sha256": "47da8770fad6aa7ba1d8033b028e777d52e8d5d45687a2156554efada8b267ee",
+  "validate": {
+    "exit_code": 0,
+    "wall_s": 278.92,
+    "log": "results/logs/base-validate.log",
+    "argv": [
+      "llama-perplexity.exe",
+      "-m",
+      "models/Qwen3-1.7B-BF16.gguf",
+      "-f",
+      "data/logix/kld_text.txt",
+      "-c",
+      "512",
+      "--chunks",
+      "8",
+      "-t",
+      "4",
+      "-tb",
+      "4",
+      "--kl-divergence-base",
+      "models/Qwen3-1.7B-base.kld",
+      "--kl-divergence"
+    ]
+  },
+  "self_validation": {
+    "mean_kld": -0.0,
+    "same_top_pct": 100.0
+  },
+  "bf16_deleted_at": "2026-12-08T16:55:21.427598+07:00"
+}

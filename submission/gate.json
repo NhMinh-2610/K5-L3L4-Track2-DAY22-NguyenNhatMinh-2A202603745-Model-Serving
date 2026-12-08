@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.05,
+ "min_same_top_pct": 90,
+ "max_vi_drop_pts": 5,
+ "why": "Chốt trước khi tạo base và đo: giới hạn lệch phân phối (mean KLD ≤ 0,05, same-top ≥ 90%) và giảm điểm 30 task tiếng Việt không quá 5 điểm phần trăm so với Qwen3-1.7B Q8_0; ưu tiên Q4_K_M nếu qua cả hai cửa để tiết kiệm RAM trên máy 8 GB. Đây là gate thực nghiệm, chưa chứng minh chất lượng production."
 }

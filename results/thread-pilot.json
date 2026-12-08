@@ -1,0 +1,123 @@
+{
+ "created": "2026-12-08T19:38:07.846775+07:00",
+ "model": "Qwen3-1.7B-Q8_0.gguf",
+ "model_passes_gate": true,
+ "purpose": "exploratory thread selection, not a load sweep",
+ "ctx": 4096,
+ "np": 1,
+ "n_per_config": 5,
+ "slo_ttft_s": 2.0,
+ "slo_itl_s": 0.1,
+ "configs": [
+  {
+   "threads": 10,
+   "threads_batch": 10,
+   "argv": [
+    "llama-server.EXE",
+    "-m",
+    "models/Qwen3-1.7B-Q8_0.gguf",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "--port",
+    "8792",
+    "--host",
+    "127.0.0.1",
+    "--no-webui",
+    "-t",
+    "10",
+    "-tb",
+    "10"
+   ],
+   "log": "results/logs/pilot-threads-10.log",
+   "requests": [
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 4.707143100036774,
+     "e2e_s": 13.813544500037096,
+     "n_out": 32,
+     "itl_mean_s": 0.29331650000043036,
+     "prompt_n": 41,
+     "cache_n": 2986,
+     "prompt_ms": 4698.227,
+     "predicted_per_second": 3.4090509202238093,
+     "itl_p95_within_request_s": 0.4054350000224076
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 3.724270800012164,
+     "e2e_s": 12.399138499982655,
+     "n_out": 32,
+     "itl_mean_s": 0.27977599999904934,
+     "prompt_n": 40,
+     "cache_n": 2992,
+     "prompt_ms": 3649.041,
+     "predicted_per_second": 3.5741417073398227,
+     "itl_p95_within_request_s": 0.35528659995179623
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 5.174821999971755,
+     "e2e_s": 13.792900599946734,
+     "n_out": 32,
+     "itl_mean_s": 0.2779027741935645,
+     "prompt_n": 50,
+     "cache_n": 2990,
+     "prompt_ms": 5163.364,
+     "predicted_per_second": 3.5983490310342514,
+     "itl_p95_within_request_s": 0.3359793000272475
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 9.49926949996734,
+     "e2e_s": 25.501253599999472,
+     "n_out": 32,
+     "itl_mean_s": 0.5134566032267627,
+     "prompt_n": 42,
+     "cache_n": 2990,
+     "prompt_ms": 9455.635,
+     "predicted_per_second": 1.9441415520684069,
+     "itl_p95_within_request_s": 2.12731700000586
+    },
+    {
+     "ok": true,
+     "error": "",
+     "ttft_s": 5.684878500003833,
+     "e2e_s": 15.542543699964881,
+     "n_out": 32,
+     "itl_mean_s": 0.3178635741933249,
+     "prompt_n": 47,
+     "cache_n": 2992,
+     "prompt_ms": 5452.805,
+     "predicted_per_second": 3.145932502090015,
+     "itl_p95_within_request_s": 0.47182979999342933
+    }
+   ],
+   "ttft_median_s": 5.174821999971755,
+   "ttft_p95_s": 9.49926949996734,
+   "itl_p95_s": 0.5134566032267627,
+   "e2e_median_s": 13.813544500037096,
+   "wall_s": 190.252,
+   "slo_pass_in_pilot": false
+  }
+ ],
+ "failed_configs": [
+  {
+   "threads": 4,
+   "threads_batch": 4,
+   "error": "timeout after 120s",
+   "partial_output_tokens": 26,
+   "failed_measured_turn": 2,
+   "completed_group": false,
+   "log": "results/logs/pilot-threads-4.log",
+   "cause": "not established; no Windows standby events during this pilot"
+  }
+ ],
+ "selected_threads": 10,
+ "selection_rule": "Only 10-thread candidate completed all five client samples; 4-thread group failed and is not assigned summary statistics. Neither a claim of global optimum nor proof of SLO compliance."
+}
